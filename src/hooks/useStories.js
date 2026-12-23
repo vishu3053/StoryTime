@@ -1,6 +1,12 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { fetchStories, fetchUnfinished, searchStories } from '@/services/stories';
+import {
+  fetchFavorites,
+  fetchStories,
+  fetchUnfinished,
+  searchStories,
+  setFavorite,
+} from '@/services/stories';
 import { useSession } from '@/store/session';
 
 const TEN_MINUTES = 10 * 60 * 1000; // stories rarely change
@@ -21,6 +27,32 @@ export function useUnfinished(childId) {
     queryKey: ['unfinished', childId],
     queryFn: () => fetchUnfinished(childId),
     enabled: Boolean(childId),
+  });
+}
+
+export function useFavorites(childId) {
+  return useQuery({
+    queryKey: ['favorites', childId],
+    queryFn: () => fetchFavorites(childId),
+    enabled: Boolean(childId),
+  });
+}
+
+/** Adds or removes a favorite. The heart changes at once, and back again if saving fails. */
+export function useSetFavorite(childId) {
+  const queryClient = useQueryClient();
+  const queryKey = ['favorites', childId];
+  return useMutation({
+    mutationFn: ({ storyId, favorite }) => setFavorite({ childId, storyId, favorite }),
+    onMutate: async ({ storyId, favorite }) => {
+      await queryClient.cancelQueries({ queryKey });
+      const before = queryClient.getQueryData(queryKey);
+      const others = (before ?? []).filter((id) => id !== storyId);
+      queryClient.setQueryData(queryKey, favorite ? [storyId, ...others] : others);
+      return before;
+    },
+    onError: (_error, _change, before) => queryClient.setQueryData(queryKey, before),
+    onSettled: () => queryClient.invalidateQueries({ queryKey }),
   });
 }
 

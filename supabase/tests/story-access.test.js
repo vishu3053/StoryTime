@@ -120,7 +120,7 @@ test('parents cannot add, change or remove stories, pages or categories', async 
 });
 
 test('people who are not signed in can read nothing', async () => {
-  for (const table of ['categories', 'stories', 'story_pages', 'progress']) {
+  for (const table of ['categories', 'stories', 'story_pages', 'progress', 'favorites']) {
     await assert.rejects(asGuest(`select * from ${table}`), DENIED);
   }
   await assert.rejects(asGuest(`select * from search_stories('fox')`), DENIED);
@@ -158,6 +158,25 @@ test('progress cannot point at a story the parent may not see', async () => {
   );
 });
 
+test("favorites are only for the parent's own children", async () => {
+  const add = 'insert into favorites (child_id, story_id) values ($1, $2) on conflict do nothing';
+  await asA(add, [mira, story]);
+  await asA(add, [mira, story]); // a second tap does no harm
+  assert.equal((await asA('select * from favorites')).rows.length, 1);
+
+  assert.equal((await asB('select * from favorites')).rows.length, 0);
+  assert.equal((await asB('delete from favorites')).affectedRows, 0);
+  await assert.rejects(asB(add, [mira, story]), BLOCKED_BY_RULE);
+  await assert.rejects(asB('update favorites set child_id = $1', [leo]), DENIED);
+
+  const { rows } = await db.query(`select id from stories where title = 'Waiting robot'`);
+  await assert.rejects(asB(add, [leo, rows[0].id]), BLOCKED_BY_RULE);
+
+  assert.equal((await asA('delete from favorites')).affectedRows, 1);
+  await asA(add, [mira, story]);
+  await asB(add, [leo, story]);
+});
+
 test('search finds words in any order, whatever the capitals', async () => {
   assert.equal((await search(asA, 'fox BRAVE'))[0], 'The Brave Little Fox');
   assert.equal((await search(asA, '  dinosaurs ')).length, 3); // by category name
@@ -182,9 +201,10 @@ test('search shows no unapproved or private stories', async () => {
 });
 
 // Keep this test last: it removes parent A.
-test("deleting an account removes its AI stories and progress, not anyone else's", async () => {
+test("deleting an account removes its AI stories, progress and favorites, not anyone else's", async () => {
   await db.query('delete from auth.users where id = $1', [A]);
   assert.equal((await db.query(`select 1 from stories where source = 'ai'`)).rows.length, 0);
   assert.deepEqual((await db.query('select child_id from progress')).rows, [{ child_id: leo }]);
+  assert.deepEqual((await db.query('select child_id from favorites')).rows, [{ child_id: leo }]);
   assert.equal((await titles(asB)).length, 18);
 });

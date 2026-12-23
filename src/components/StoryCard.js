@@ -8,13 +8,17 @@ import { Card } from './Card';
 import { StoryCover } from './StoryCover';
 import { Text } from './Text';
 
-/** One story in a list. Opens the story; onOpen runs just before that. */
-export function StoryCard({ story, onOpen }) {
+/**
+ * One story in a list. Opens the story; onOpen runs just before that.
+ * With listen, it goes straight to the audio player instead.
+ */
+export function StoryCard({ story, onOpen, listen = false }) {
   const router = useRouter();
 
   const open = () => {
     onOpen?.();
-    router.push({ pathname: '/story/[id]', params: { id: story.id } });
+    if (listen) router.push({ pathname: '/listen/[id]', params: { id: story.id, play: 1 } });
+    else router.push({ pathname: '/story/[id]', params: { id: story.id } });
   };
 
   return (

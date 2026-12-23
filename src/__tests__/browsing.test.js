@@ -23,19 +23,12 @@ jest.mock('@/services/profiles', () => ({
   ],
 }));
 jest.mock('@/services/stories', () => ({
+  fetchFavorites: async () => [],
   fetchStories: jest.fn(),
   fetchUnfinished: jest.fn(),
   searchStories: jest.fn(),
 }));
 jest.mock('expo-font', () => ({ useFonts: () => [true, null] }));
-jest.mock('expo-sqlite/localStorage/install', () => {
-  const saved = new Map();
-  globalThis.localStorage = {
-    getItem: (key) => saved.get(key) ?? null,
-    setItem: (key, value) => saved.set(key, value),
-    removeItem: (key) => saved.delete(key),
-  };
-});
 
 const { fetchStories, fetchUnfinished, searchStories } = require('@/services/stories');
 const { queryClient } = require('@/services/queryClient');

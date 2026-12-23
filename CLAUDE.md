@@ -1,6 +1,6 @@
 # StoryTime
 
-Kids storytelling app (ages 3 to 10): discover, read and listen to stories. React Native + Expo (Expo Router, plain JavaScript), Supabase backend, free-tier AI called only from Supabase Edge Functions. Phases 0 to 2 (setup, accounts, consent, child profiles, parental gate, stories and browsing) are built; see `README.md` for how to run it. Read `AGENTS.md` for Expo-specific rules.
+Kids storytelling app (ages 3 to 10): discover, read and listen to stories. React Native + Expo (Expo Router, plain JavaScript), Supabase backend, free-tier AI called only from Supabase Edge Functions. Phases 0 to 3 (setup, accounts, consent, child profiles, parental gate, stories and browsing, reader, audio player, saved progress, favorites) are built; see `README.md` for how to run it. Read `AGENTS.md` for Expo-specific rules.
 
 ## Where things are
 
@@ -37,8 +37,16 @@ Kids storytelling app (ages 3 to 10): discover, read and listen to stories. Reac
 ### Stories
 - `categories.id` is the category name used in the app (`adventure`, `bed`...), not a number. Covers are drawings from `drawings.js`, named by `stories.cover_art`.
 - All screens share one list, `useStories()`. Only `searchStories()` asks the database to filter.
-- `progress` exists already and Home reads it. The reader and player (Phase 3) must write it, then invalidate the `unfinished` query.
-- Read and Listen on the story screen are disabled until Phase 3. The bottom tab bar is added when Favorites or Library exists.
+- The bottom tab bar has Home and Favorites. Library (Phase 4) and Settings (Phase 6) add their own tab.
+
+### Reading aloud
+- `src/services/narrator.js` is the only thing that reads stories, for both the reader and the player. Screens show `useNarrator()` and call its functions. `voice.js` holds the two voices.
+- The reader always uses the phone's voice (expo-speech), because that reports each word. The player uses `stories.audio_url` when a story has a recording, otherwise the phone's voice. Only a recording gets lock-screen buttons.
+- One recording per story, not per page. `story_pages.audio_ms` is the length of each page inside it, and must be filled in for every page of a recorded story.
+- A saved place is a page plus the milliseconds since that page started, so it fits both voices. Opening a story without moving on is not saved.
+- Pausing stops the phone's voice and starts it again at the same word, because Android cannot pause it.
+- With the sleep timer on, stories for the same age follow each other until it ends; the stories are too short for a timer otherwise.
+- `expo-audio` must keep the microphone permission switched off in `app.json`.
 
 ### AI providers
 - **Do not use Gemini.** The Gemini API terms (effective March 23, 2026) forbid use in an app "directed towards or is likely to be accessed by individuals under the age of 18". Chain: Groq, then OpenRouter `:free`.

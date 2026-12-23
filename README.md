@@ -14,7 +14,7 @@ These pictures are the designs the app is built from.
 
 - [x] Parent accounts with emailed codes, consent, child profiles and a parental gate
 - [x] 18 original stories to browse, filter and search
-- [ ] Reader, audio player, saved progress and favorites
+- [x] Reader that reads aloud, audio player, saved progress and favorites
 - [ ] Library and offline downloads
 - [ ] AI stories that a parent approves first
 - [ ] Parent dashboard, time limits and bedtime lock

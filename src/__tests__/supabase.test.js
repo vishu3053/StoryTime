@@ -1,9 +1,6 @@
 import { checkConnection, supabase } from '@/services/supabase';
 
 // Pretend .env.local is filled in and the phone has storage; no real server is contacted.
-jest.mock('expo-sqlite/localStorage/install', () => {
-  globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
-});
 jest.mock('@/utils/env', () => ({
   supabaseEnv: { ok: true, url: 'https://abc.supabase.co', key: 'sb_publishable_1' },
 }));

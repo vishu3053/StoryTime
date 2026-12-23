@@ -34,5 +34,9 @@ export const iconPaths = {
   plane: '<path d="M12 3v18M12 9L3 14M12 9l9 5M12 18l-3.500 2.500M12 18l3.500 2.500"/>',
   moon: '<path d="M20 14A8.500 8.500 0 1 1 10 4a7 7 0 0 0 10 10z"/>',
   play: '<path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/>',
+  pause: '<path d="M8 5v14M16 5v14" stroke-width="4.5"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  heartFull:
+    '<path d="M12 20S3 14 3 8.500A4.500 4.500 0 0 1 12 7a4.500 4.500 0 0 1 9 1.500C21 14 12 20 12 20z" fill="currentColor"/>',
   back: '<path d="M15 5l-7 7 7 7"/>',
 };

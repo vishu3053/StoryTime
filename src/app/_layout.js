@@ -1,14 +1,17 @@
 import { DMSans_400Regular } from '@expo-google-fonts/dm-sans/400Regular';
+import { DMSans_600SemiBold } from '@expo-google-fonts/dm-sans/600SemiBold';
 import { DMSans_700Bold } from '@expo-google-fonts/dm-sans/700Bold';
 import { Poppins_700Bold } from '@expo-google-fonts/poppins/700Bold';
 import { QueryClientProvider } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
+import { MiniPlayer } from '@/components';
 import { useAppStage } from '@/hooks/useAppStage';
+import { useNarratorCare } from '@/hooks/useNarratorCare';
 import { queryClient } from '@/services/queryClient';
 import { startSession } from '@/store/session';
 import { colors } from '@/theme';
@@ -19,6 +22,7 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     DMSans_400Regular,
+    DMSans_600SemiBold,
     DMSans_700Bold,
     Poppins_700Bold,
   });
@@ -37,8 +41,18 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <StatusBar style="dark" />
       <Screens />
+      <PlayerBelow />
     </QueryClientProvider>
   );
+}
+
+/** The mini-player, under every screen where it makes sense. */
+function PlayerBelow() {
+  useNarratorCare();
+  const [screen] = useSegments();
+  // The tabs show it above their own bar.
+  if (['(tabs)', 'read', 'listen'].includes(screen)) return null;
+  return <MiniPlayer atBottom />;
 }
 
 // Each group of screens can only be opened in its own stage. When the stage
@@ -71,10 +85,12 @@ function Screens() {
         <Stack.Screen name="(profiles)/who-is-listening" options={{ animation: 'fade' }} />
         <Stack.Screen name="(profiles)/create-child" />
         <Stack.Screen name="(profiles)/edit-child" />
-        <Stack.Screen name="home" options={{ animation: 'fade' }} />
+        <Stack.Screen name="(tabs)" options={{ animation: 'fade' }} />
         <Stack.Screen name="category/[id]" />
         <Stack.Screen name="search" options={{ animation: 'fade' }} />
         <Stack.Screen name="story/[id]" />
+        <Stack.Screen name="read/[id]" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="listen/[id]" options={{ animation: 'slide_from_bottom' }} />
       </Stack.Protected>
     </Stack>
   );

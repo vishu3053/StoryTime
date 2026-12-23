@@ -1,4 +1,4 @@
-import { useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
 import {
@@ -6,6 +6,7 @@ import {
   BackButton,
   Button,
   coverColor,
+  HeartButton,
   LoadProblem,
   ScreenContainer,
   Skeleton,
@@ -34,6 +35,7 @@ export default function StoryScreen() {
 }
 
 function Details({ story }) {
+  const router = useRouter();
   const { width, height } = useWindowDimensions();
   const picture = Math.min(width * 0.62, height * 0.32);
 
@@ -63,14 +65,24 @@ function Details({ story }) {
             </View>
           ))}
         </View>
-        {/* The reader and the audio player come in Phase 3. */}
         <View style={styles.actions}>
-          <Button title="Read" icon="book" disabled style={styles.action} />
-          <Button title="Listen" icon="play" variant="accent" disabled style={styles.action} />
+          <Button
+            title="Read"
+            icon="book"
+            onPress={() => router.push({ pathname: '/read/[id]', params: { id: story.id } })}
+            style={styles.action}
+          />
+          <Button
+            title="Listen"
+            icon="play"
+            variant="accent"
+            onPress={() =>
+              router.push({ pathname: '/listen/[id]', params: { id: story.id, play: 1 } })
+            }
+            style={styles.action}
+          />
         </View>
-        <Text variant="label" center>
-          Coming soon
-        </Text>
+        <HeartButton storyId={story.id} withText />
       </View>
     </ScreenContainer>
   );

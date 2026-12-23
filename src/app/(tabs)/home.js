@@ -101,19 +101,19 @@ function Stories({ child }) {
 
   return (
     <>
-      <Section title="Continue listening" stories={toContinue} />
+      <Section title="Continue listening" stories={toContinue} listen />
       <Section title="Story of the day" stories={today ? [today] : []} />
     </>
   );
 }
 
-function Section({ title, stories }) {
+function Section({ title, stories, listen }) {
   if (stories.length === 0) return null;
   return (
     <View style={styles.section}>
       <Text variant="heading">{title}</Text>
       {stories.map((story) => (
-        <StoryCard key={story.id} story={story} />
+        <StoryCard key={story.id} story={story} listen={listen} />
       ))}
     </View>
   );

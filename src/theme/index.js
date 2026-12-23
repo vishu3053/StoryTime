@@ -19,9 +19,14 @@ export const colors = {
   border: '#DDD3F7',
   placeholder: '#756C96',
 
+  heart: '#E9502B',
+
   night: '#181240', // audio player and bedtime
+  nightTrack: '#4B3D86', // the part of the time bar that is still to come
+  nightText: '#CFC5F2',
   readerPage: '#FFFBF2',
   readerHighlight: '#FFC766',
+  readerDot: '#D8CDBB',
 
   // Backgrounds of the six story category cards
   category: {
@@ -48,6 +53,7 @@ export const fonts = {
   heading: 'Poppins_700Bold',
   body: 'DMSans_400Regular',
   bodyBold: 'DMSans_700Bold',
+  reader: 'DMSans_600SemiBold',
 };
 
 // Text styles, used as <Text variant="title">
