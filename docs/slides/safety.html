@@ -1,0 +1,12 @@
+<section id="safety" class="lav">
+<div class="head"><p class="eyebrow">Safety pipeline</p><h2>Five checks before a child sees a story</h2></div>
+<div class="steps">
+<div class="card"><p class="n">1</p><h3>Input filter</h3><p>Blocklist plus a length cap on anything typed.</p></div>
+<div class="card"><p class="n">2</p><h3>Validate</h3><p>Strict JSON schema check. Retry once if it fails.</p></div>
+<div class="card"><p class="n">3</p><h3>Moderate</h3><p>A second model call returns safe or not, plus a local keyword blocklist.</p></div>
+<div class="card"><p class="n">4</p><h3>Parent review</h3><p>Stays pending until a parent approves it. Auto-approve is a setting.</p></div>
+<div class="card"><p class="n">5</p><h3>Job log</h3><p>Every job is stored in ai_jobs for debugging and abuse review.</p></div>
+</div>
+<div class="statement"><p>Children only ever see stories marked approved.</p></div>
+<aside>User input is limited to dropdowns plus a short sanitized note. URLs, emails and names are stripped with a regex before anything leaves the Edge Function.</aside>
+</section>

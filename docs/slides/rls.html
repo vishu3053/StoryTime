@@ -1,0 +1,9 @@
+<section id="rls" class="lav">
+<div class="head"><p class="eyebrow">Access control</p><h2>Row-level security rules</h2></div>
+<div class="arule first"><h3>Curated stories</h3><p>Approved curated stories can be read by any signed-in parent.</p></div>
+<div class="arule"><h3>AI stories</h3><p>Readable only by the parent who created them, and only once approved.</p></div>
+<div class="arule"><h3>Child data</h3><p>child_profiles, favorites, progress, downloads and reading_sessions are open only to the child’s own parent, joined through child_profiles.parent_id.</p></div>
+<div class="arule"><h3>AI jobs</h3><p>The owner can insert and read. Only the service role, inside the Edge Function, can update.</p></div>
+<div class="arule"><h3>Storage</h3><p>covers and curated-audio are public-read. family-audio is private and served by signed URLs.</p></div>
+<aside>Enable RLS on every table, and test with two different parent accounts to prove one cannot see the other’s children or AI stories.</aside>
+</section>

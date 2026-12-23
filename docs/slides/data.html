@@ -1,0 +1,20 @@
+<section id="data">
+<div class="head"><p class="eyebrow">Data model</p><h2>Ten Postgres tables, four groups</h2></div>
+<div class="cols4">
+<div class="card"><h3>People</h3>
+<p class="tn">parent_profiles</p><p class="td">Consent date, AI switch, daily story quota</p>
+<p class="tn">child_profiles</p><p class="td">Nickname, avatar, age band, time limits and bedtime</p></div>
+<div class="card"><h3>Content</h3>
+<p class="tn">categories</p><p class="td">Slug, name, icon, sort order</p>
+<p class="tn">stories</p><p class="td">Source, status, age band, owner</p>
+<p class="tn">story_pages</p><p class="td">Page text, image and audio</p></div>
+<div class="card"><h3>Activity</h3>
+<p class="tn">favorites</p><p class="td">Hearted stories per child</p>
+<p class="tn">progress</p><p class="td">Page and audio position, completed</p>
+<p class="tn">downloads</p><p class="td">What is saved offline</p>
+<p class="tn">reading_sessions</p><p class="td">Time spent, for the parent dashboard</p></div>
+<div class="card"><h3>AI</h3>
+<p class="tn">ai_jobs</p><p class="td">Parameters, provider, status and error for every generation</p></div>
+</div>
+<aside>Parents live in Supabase Auth and are extended by parent_profiles. Stories come from two sources, curated or AI, and AI stories stay private to the parent’s family.</aside>
+</section>

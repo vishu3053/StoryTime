@@ -1,0 +1,17 @@
+<section id="architecture" class="lav">
+<div class="head"><p class="eyebrow">Architecture</p><h2>The app never talks to an AI directly</h2></div>
+<div class="panel" style="left:620px;top:296px;width:640px;height:624px"><p class="plabel">Supabase</p></div>
+<div class="node" style="left:128px;top:340px;width:380px;height:540px"><p class="nt">Expo app</p><p class="ns" style="margin-top:12px">Parent area and child profiles</p><p class="ns" style="margin-top:8px">Reader and audio player</p><p class="ns" style="margin-top:8px">Offline downloads</p><p class="ns strong" style="margin-top:20px">Holds no AI keys</p></div>
+<div class="node" style="left:660px;top:370px;width:560px;height:112px"><p class="nt">Edge Functions</p><p class="ns">AI router, moderation, daily quotas</p></div>
+<div class="node" style="left:660px;top:505px;width:560px;height:112px"><p class="nt">Auth</p><p class="ns">Email, Google and Apple sign-in</p></div>
+<div class="node" style="left:660px;top:640px;width:560px;height:112px"><p class="nt">Postgres</p><p class="ns">RLS on every table, Realtime status</p></div>
+<div class="node" style="left:660px;top:775px;width:560px;height:112px"><p class="nt">Storage</p><p class="ns">Covers and audio via signed URLs</p></div>
+<div class="node" style="left:1400px;top:330px;width:392px;height:280px"><p class="nt">Free LLM providers</p><p class="ns" style="margin-top:12px">1  Groq</p><p class="ns">2  OpenRouter free models</p><p class="ns">3  Gemini Flash</p><p class="ns">4  NVIDIA NIM</p></div>
+<p class="cap" style="left:1400px;top:640px;width:392px">Tried in order. On a 429 or 5xx error the router moves to the next one.</p>
+<x-connector x1="508" y1="426" x2="660" y2="426" head="end" style="color:#6C4CF1;border-width:4px"></x-connector>
+<x-connector x1="508" y1="561" x2="660" y2="561" head="end" style="color:#6C4CF1;border-width:4px"></x-connector>
+<x-connector x1="508" y1="696" x2="660" y2="696" head="end" style="color:#6C4CF1;border-width:4px"></x-connector>
+<x-connector x1="508" y1="831" x2="660" y2="831" head="end" style="color:#6C4CF1;border-width:4px"></x-connector>
+<x-connector x1="1220" y1="426" x2="1400" y2="426" head="end" style="color:#6C4CF1;border-width:4px"></x-connector>
+<aside>The generate-story function checks the parent’s sign-in and quota, builds a prompt with no personal data, tries providers in order, runs a moderation pass, and saves the story as pending or approved. The other functions are generate-audio, story-companion, delete-account and a daily cron job.</aside>
+</section>
